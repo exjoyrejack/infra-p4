@@ -7,3 +7,4 @@
 192.168.100.31 salt-web01.lab.local salt-web01
 192.168.100.32 salt-web02.lab.local salt-web02
 192.168.100.41 salt-db01.lab.local salt-db01
+192.168.100.33 salt-web03.lab.local salt-web03
