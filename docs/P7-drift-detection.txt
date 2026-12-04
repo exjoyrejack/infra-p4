@@ -1,0 +1,46 @@
+salt-web01:
+  Name: /etc/infra-p4/repos.d - Function: file.directory - Result: Clean - Started: 11:25:24.785510 - Duration: 2.202 ms
+  Name: /etc/pki/rpm-gpg/INFRA-P4-openEuler - Function: file.managed - Result: Clean - Started: 11:25:24.787814 - Duration: 4.576 ms
+  Name: /etc/pki/rpm-gpg/INFRA-P4-SaltProject - Function: file.managed - Result: Clean - Started: 11:25:24.792456 - Duration: 2.886 ms
+  Name: /etc/infra-p4/repos.d/infra-p4.repo - Function: file.managed - Result: Clean - Started: 11:25:24.795472 - Duration: 3.106 ms
+  Name: /etc/dnf/dnf.conf - Function: ini.options_present - Result: Clean - Started: 11:25:24.799732 - Duration: 0.452 ms
+  Name: openssh-server - Function: pkg.installed - Result: Clean - Started: 11:25:24.823757 - Duration: 73.373 ms
+  Name: /etc/ssh/sshd_config - Function: file.blockreplace - Result: Clean - Started: 11:25:24.897217 - Duration: 4.012 ms
+  Name: /usr/sbin/sshd -t - Function: cmd.run - Result: Clean - Started: 11:25:24.901878 - Duration: 0.008 ms
+  Name: sshd - Function: service.running - Result: Clean - Started: 11:25:24.902025 - Duration: 33.437 ms
+----------
+          ID: baseline-hosts
+    Function: file.managed
+        Name: /etc/hosts
+      Result: None
+     Comment: The file /etc/hosts is set to be changed
+              Note: No changes made, actual changes may
+              be different due to other states.
+     Started: 11:25:24.935548
+    Duration: 6.377 ms
+     Changes:   
+              ----------
+              diff:
+                  --- 
+                  +++ 
+                  @@ -8,5 +8,3 @@
+                   192.168.100.32 salt-web02.lab.local salt-web02
+                   192.168.100.41 salt-db01.lab.local salt-db01
+                   192.168.100.33 salt-web03.lab.local salt-web03
+                  -
+                  -192.0.2.99 drift-test.invalid # P7-DRIFT
+  Name: Asia/Shanghai - Function: timezone.system - Result: Clean - Started: 11:25:24.942861 - Duration: 49.856 ms
+  Name: ops - Function: user.present - Result: Clean - Started: 11:25:24.993380 - Duration: 5.579 ms
+  Name: sudo - Function: pkg.installed - Result: Clean - Started: 11:25:24.999043 - Duration: 1.785 ms
+  Name: /etc/sudoers.d/infra-p4-ops - Function: file.managed - Result: Clean - Started: 11:25:25.000893 - Duration: 0.869 ms
+  Name: firewalld - Function: pkg.installed - Result: Clean - Started: 11:25:25.001832 - Duration: 1.417 ms
+  Name: firewalld - Function: service.running - Result: Clean - Started: 11:25:25.003311 - Duration: 23.341 ms
+  Name: public - Function: firewalld.present - Result: Clean - Started: 11:25:25.027330 - Duration: 486.585 ms
+
+Summary for salt-web01
+-------------
+Succeeded: 17 (unchanged=1, changed=1)
+Failed:     0
+-------------
+Total states run:     17
+Total run time:  699.861 ms
