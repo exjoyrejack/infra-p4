@@ -1,0 +1,9 @@
+# Managed by SaltStack - Infra-P4
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+
+192.168.100.11 salt-master.lab.local salt-master
+192.168.100.21 salt-lb01.lab.local salt-lb01
+192.168.100.31 salt-web01.lab.local salt-web01
+192.168.100.32 salt-web02.lab.local salt-web02
+192.168.100.41 salt-db01.lab.local salt-db01

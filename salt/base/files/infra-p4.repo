@@ -1,0 +1,20 @@
+[infra-os]
+name=Infra-P4 openEuler Base
+baseurl=http://192.168.100.11:8080/openeuler/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/INFRA-P4-openEuler
+
+[infra-extra]
+name=Infra-P4 Extra Packages
+baseurl=http://192.168.100.11:8080/extra/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/INFRA-P4-openEuler
+
+[infra-salt]
+name=Infra-P4 SaltStack 3008.5
+baseurl=http://192.168.100.11:8080/salt/
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/INFRA-P4-SaltProject

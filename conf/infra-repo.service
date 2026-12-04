@@ -1,0 +1,19 @@
+[Unit]
+Description=Infra-P4 Offline RPM Repository
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=nobody
+Group=nobody
+WorkingDirectory=/var/local/repos
+ExecStart=/usr/bin/python3 -m http.server 8080 --bind 192.168.100.11 --directory /var/local/repos
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

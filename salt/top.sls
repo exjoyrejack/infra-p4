@@ -1,4 +1,8 @@
 base:
+  '*':
+    - base.common
+    - base.time
+
   'role:web':
     - match: grain
     - roles.web
