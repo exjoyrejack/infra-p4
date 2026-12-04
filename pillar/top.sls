@@ -5,3 +5,5 @@ base:
     - nodes.salt-web02
   'salt-web03':
     - nodes.salt-web03
+  'salt-lb01':
+    - nodes.salt-lb01
