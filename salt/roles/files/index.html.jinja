@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ pillar['nginx']['site_title'] }}</title>
+</head>
+<body>
+    <h1>{{ pillar['nginx']['site_title'] }}</h1>
+    <p>基于 openEuler 与 SaltStack 的自动化运维平台</p>
+    <hr>
+    <p>节点名称：{{ grains['id'] }}</p>
+    <p>监听端口：{{ pillar['nginx']['listen_port'] }}</p>
+    <p>站点目录：{{ pillar['nginx']['site_root'] }}</p>
+    <p>页面由 SaltStack Pillar + Jinja 自动生成。</p>
+</body>
+</html>
