@@ -50,10 +50,26 @@ CONFIG
 sudo systemctl enable --now salt-minion
 systemctl is-active salt-minion
 
+echo "===== Waiting for Minion Public Key ====="
+
+KEY="/etc/salt/pki/minion/minion.pub"
+
+for ((i=0; i<60; i++))
+do
+    if sudo test -s "$KEY"; then
+        break
+    fi
+    sleep 1
+done
+
+if ! sudo test -s "$KEY"; then
+    echo "ERROR: Minion public key not ready after 60 seconds" >&2
+    exit 1
+fi
+
 echo "===== Public Key SHA256 ====="
 
-sudo openssl pkey -pubin \
--in /etc/salt/pki/minion/minion.pub \
--outform DER | sha256sum
+FP=$(sudo openssl pkey -pubin -in "$KEY" -outform DER | sha256sum | awk '{print $1}')
+echo "$FP"
 
 echo "Bootstrap complete. Verify and accept key on Master."
